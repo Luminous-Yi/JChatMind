@@ -15,6 +15,34 @@ public class ChatClientRegistry {
     }
 
     public ChatClient get(String key) {
-        return chatClients.get(key);
+        ChatClient client = chatClients.get(key);
+        if (client != null) {
+            return client;
+        }
+        
+        // 处理向后兼容：旧模型名称映射到新模型名称
+        String mappedKey = mapLegacyModelName(key);
+        if (!mappedKey.equals(key)) {
+            client = chatClients.get(mappedKey);
+            if (client != null) {
+                return client;
+            }
+        }
+        
+        return null;
+    }
+    
+    /**
+     * 将旧的模型名称映射到新的模型名称
+     */
+    private String mapLegacyModelName(String modelName) {
+        switch (modelName) {
+            case "deepseek-chat":
+                return "deepseek-v4-flash";
+            case "glm-4.6":
+                return "glm-4.7";
+            default:
+                return modelName;
+        }
     }
 }

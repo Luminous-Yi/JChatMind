@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class JChatMindV2Test {
 
     @Autowired
-    @Qualifier("deepseek-chat")
+    @Qualifier("deepseek-v4-flash")
     private ChatClient chatClient;
 
     @Autowired

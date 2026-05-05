@@ -35,19 +35,29 @@ public class AgentDTO {
     @Getter
     @AllArgsConstructor
     public enum ModelType {
-        DEEPSEEK_CHAT("deepseek-chat"),
-        GLM_4_6("glm-4.6");
+        DEEPSEEK_V4_FLASH("deepseek-v4-flash"),
+        GLM_4_7("glm-4.7");
 
         @JsonValue
         private final String modelName;
 
         public static ModelType fromModelName(String modelName) {
+            // 处理直接匹配
             for (ModelType type : ModelType.values()) {
                 if (type.modelName.equals(modelName)) {
                     return type;
                 }
             }
-            throw new IllegalArgumentException("Unknown model type: " + modelName);
+            
+            // 处理向后兼容：旧模型名称映射到新模型名称
+            switch (modelName) {
+                case "deepseek-chat":
+                    return DEEPSEEK_V4_FLASH;
+                case "glm-4.6":
+                    return GLM_4_7;
+                default:
+                    throw new IllegalArgumentException("Unknown model type: " + modelName);
+            }
         }
     }
 

@@ -9,13 +9,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class MultiChatClientConfig {
     // deepseek
-    @Bean("deepseek-chat")
+    @Bean("deepseek-v4-flash")
     public ChatClient deepSeekChatClient(DeepSeekChatModel deepSeekChatModel) {
         return ChatClient.create(deepSeekChatModel);
     }
 
     // zhipuai
-    @Bean("glm-4.6")
+    @Bean("glm-4.7")
     public ChatClient zhiPuAiChatClient(ZhiPuAiChatModel zhiPuAiChatModel) {
         return ChatClient.create(zhiPuAiChatModel);
     }

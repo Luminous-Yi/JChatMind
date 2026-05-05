@@ -3,14 +3,14 @@ spring:
     name: jchatmind
   datasource:
     url: jdbc:postgresql://localhost:5432/jchatmind
-    username: postgres
+    username: root
     password: 123456
     driver-class-name: org.postgresql.Driver
   mail:
     host: smtp.qq.com
     port: 587
-    username: your-email
-    password: your-password # 邮箱授权码
+    username: example@qq.com
+    password: password # 邮箱授权码
     default-encoding: UTF-8
     properties:
       mail:
@@ -21,17 +21,17 @@ spring:
             required: true
   ai:
     deepseek:
-      api-key: your-api-key
+      api-key: {YOUR_API_KEY}
       base-url: https://api.deepseek.com
       chat:
         options:
-          model: deepseek-chat
+          model: deepseek-v4-flash
     zhipuai:
-      api-key: your-api-key
+      api-key: {YOUR_API_KEY}
       base-url: https://open.bigmodel.cn/api/paas
       chat:
         options:
-          model: glm-4.6
+          model: glm-4.7
 mybatis:
   type-aliases-package: com.kama.jchatmind.model.entity
   mapper-locations: classpath:mapper/*.xml
@@ -40,3 +40,7 @@ mybatis:
 document:
   storage:
     base-path: ./data/documents
+
+rag:
+  ollama:
+    base-url: http://localhost:11434

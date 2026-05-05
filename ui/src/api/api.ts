@@ -8,7 +8,7 @@ export interface ChatOptions {
   messageLength?: number;
 }
 
-export type ModelType = "deepseek-chat" | "glm-4.6";
+export type ModelType = "deepseek-v4-flash" | "glm-4.7";
 
 export interface CreateAgentRequest {
   name: string;

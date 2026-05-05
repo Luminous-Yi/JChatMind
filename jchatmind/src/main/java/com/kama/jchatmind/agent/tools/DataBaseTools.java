@@ -1,6 +1,7 @@
 package com.kama.jchatmind.agent.tools;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -138,6 +139,9 @@ public class DataBaseTools implements Tool {
             log.info("成功执行 SQL 查询，返回 {} 行数据", dataRowCount);
             // 将结果格式化为字符串
             return "查询结果:\n" + String.join("\n", rows);
+        } catch (BadSqlGrammarException e) {
+            log.warn("SQL 语法错误，模型生成的查询无法执行: {}, SQL: {}", e.getMessage(), sql);
+            return "错误：操作失败 - " + e.getMessage() + "\nSQL: " + sql;
         } catch (Exception e) {
             log.error("未知错误: {}", e.getMessage(), e);
             return "错误：操作失败 - " + e.getMessage() + "\nSQL: " + sql;
